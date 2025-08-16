@@ -1,0 +1,12 @@
+name: CPSO-environment
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.12.11
+  - pip
+  - numpy
+  - matplotlib
+  - pytorch
+  - pip:
+      - tqdm
