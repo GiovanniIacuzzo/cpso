@@ -72,6 +72,25 @@ cd cpso
 pip install -e .
 ```
 
+Successivamente installa le dipendenze usando:
+
+```bash
+conda env create -f environment.yml
+conda activate CPSO-environment
+```
+
+Controlla che tutto sia installato correttamente:
+
+```bash
+python -c "import numpy, matplotlib, torch, tqdm; print('OK')"
+```
+
+Adesso puoi lanciare i test:
+
+```bash
+python run_benchmarks.py
+```
+
 ---
 
 ##  Contatti
