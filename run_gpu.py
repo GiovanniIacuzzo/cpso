@@ -13,13 +13,11 @@ def rastrigin_fn(x):
     return A * x.shape[1] + ((x**2 - A * torch.cos(2 * np.pi * x))).sum(dim=1)
 
 def ackley_fn(x):
-    a = 20
-    b = 0.2
-    c = 2 * np.pi
+    a, b, c = 20, 0.2, 2*np.pi
     n = x.shape[1]
     sum_sq = (x**2).sum(dim=1)
     sum_cos = torch.cos(c*x).sum(dim=1)
-    return -a * torch.exp(-b * torch.sqrt(sum_sq/n)) - torch.exp(sum_cos/n) + a + np.e
+    return -a*torch.exp(-b*torch.sqrt(sum_sq/n)) - torch.exp(sum_cos/n) + a + np.e
 
 benchmark_functions = {
     "Sphere": sphere_fn,
@@ -27,9 +25,10 @@ benchmark_functions = {
     "Ackley": ackley_fn
 }
 
-# --- Runner GPU multipiattaforma ---
+# --- Runner GPU/MPS multipiattaforma ---
 def run_benchmark_gpu(fn_name, objective_fn, dim, particles, max_iters, sync_interval, n_jobs_list, n_repeats=3, device=None):
     results = {}
+    # Rilevamento device automatico
     if device is None:
         if torch.cuda.is_available():
             device = torch.device("cuda")
@@ -40,33 +39,25 @@ def run_benchmark_gpu(fn_name, objective_fn, dim, particles, max_iters, sync_int
     print(f"[{fn_name}] Usando device: {device}")
 
     for n_jobs in n_jobs_list:
-        best_costs = []
-        times = []
-        histories = []
+        best_costs, times, histories = [], [], []
 
         for repeat in range(n_repeats):
-            options = {"particles": particles, "mu_max":0.9, "mu_min":0.4, "verbose":0, "seed":repeat}
+            options = {"particles": particles, "mu_max": 0.9, "mu_min": 0.4, "verbose": 0, "seed": repeat}
             cpso = ParallelCPSO_GPU(objective_fn, dim, -5.12, 5.12, options,
-                                     n_jobs=n_jobs, sync_interval=sync_interval, migration_strategy="best", device=device)
-            
-            start = torch.cuda.Event(enable_timing=True) if device.type=="cuda" else None
-            end = torch.cuda.Event(enable_timing=True) if device.type=="cuda" else None
+                                     n_jobs=n_jobs, sync_interval=sync_interval,
+                                     migration_strategy="best", device=device)
 
-            if start and end:
+            # ⏱ Timer corretto solo per esecuzione parallela
+            if device.type == "cuda":
+                start = torch.cuda.Event(enable_timing=True)
+                end = torch.cuda.Event(enable_timing=True)
                 start.record()
-            else:
-                import time
-                t0 = time.time()
-            
-            (best_cost, best_pos), history = cpso.run(max_iters=max_iters, return_history=True)
-            
-            if start and end:
+                (best_cost, best_pos), history, elapsed = cpso.run(max_iters=max_iters, return_history=True)
                 end.record()
                 torch.cuda.synchronize()
-                elapsed = start.elapsed_time(end)/1000.0
+                elapsed = start.elapsed_time(end) / 1000.0
             else:
-                t1 = time.time()
-                elapsed = t1 - t0
+                (best_cost, best_pos), history, elapsed = cpso.run(max_iters=max_iters, return_history=True)
 
             best_costs.append(best_cost)
             times.append(elapsed)
