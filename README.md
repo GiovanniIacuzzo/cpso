@@ -36,7 +36,7 @@ dove:
 
 In questa sezione viene introdotto il modello **continuo di PSO**, dove la dinamica dello sciame è descritta come funzione continua del tempo nell'intervallo \([0, T]\).
 
-### 1️⃣ Dal PSO discreto al continuo
+### 1 Dal PSO discreto al continuo
 
 Nel PSO standard, la velocità viene aggiornata secondo:
 
@@ -56,7 +56,7 @@ $$
 p(t) = [x_1(t), x_2(t), \dots, x_n(t)], \quad t \in [0, T]
 $$
 
-### 2️⃣ Equazione differenziale continua
+### 2 Equazione differenziale continua
 
 Scrivendo la velocità come derivata della posizione, si ottiene:
 
@@ -79,7 +79,7 @@ $$
 - $\mu(t) \in [\mu_{\min}, \mu_{\max}]$ = peso di inerzia  
  
 
-### 3️⃣ Oscillatore armonico smorzato
+### 3 Oscillatore armonico smorzato
 
 Definiamo:
 
@@ -101,7 +101,7 @@ $$
 
 Questo descrive un **oscillatore armonico smorzato** con frequenza angolare \(\omega(t)\) e damping ratio \(\zeta(t)\).
 
-### 4️⃣ Soluzione a intervalli costanti
+### 4 Soluzione a intervalli costanti
 Supponiamo $\zeta(t)$ e $\omega(t)$ costanti a tratti su $N$ sotto-intervalli di ampiezza $dt = T/N$:
 
 
@@ -118,7 +118,7 @@ p(k dt) = p_k, \quad \dot{p}(k dt) = \dot{p}_k
 \end{cases}
 $$
 
-### 5️⃣ Soluzione generale
+### 5 Soluzione generale
 
 Le radici dell’equazione caratteristica sono:
 
@@ -168,12 +168,11 @@ La libreria è composta da tre moduli principali:
 
 ## 🔹 Installazione
 
-Clona la repo e installa in modalità sviluppo:
+Clona la repo:
 
 ```bash
 git clone https://github.com/GiovanniIacuzzo/cpso.git
 cd cpso
-pip install -e .
 ```
 
 Successivamente installa le dipendenze usando:
