@@ -1,6 +1,4 @@
-<p align="center" style="font-family: 'Georgia', serif; font-weight: bold; font-size: 24px;">
-    Continuous Particle Swarm Optimization (CPSO)
-</p>
+# Continuous Particle Swarm Optimization (CPSO)
 
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)]()
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
