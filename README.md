@@ -6,10 +6,17 @@
 [![GitHub forks](https://img.shields.io/github/forks/GiovanniIacuzzo/cpso?style=social)]()
 
 ✨ **Continuous Particle Swarm Optimization (CPSO)** è una potente variante del classico PSO con supporto a **parallelismo a isole** in Python.  
-Riferimento scientifico:  [[Optimization Letters]](https://link.springer.com/article/10.1007/s11590-020-01671-3).
+Riferimento scientifico: [[Optimization Letters]](https://link.springer.com/article/10.1007/s11590-020-01671-3).
 
-![CPSO Animation](cpso_animation.gif)  
-*Animazione illustrativa del comportamento di uno sciame di particelle in CPSO.*
+<div align="center">
+
+<img src="cpso_animation.gif" alt="CPSO Animation" width="400"/>
+
+<p style="text-align:center; font-style: italic; font-size: 0.9em;">
+Animazione illustrativa del comportamento di uno sciame di particelle in CPSO.
+</p>
+
+</div>
 
 ---
 
