@@ -156,6 +156,7 @@ $$
 The coefficients $c_1^k, c_2^k$ are determined by the initial conditions to ensure continuity between intervals.
 
 ---
+
 ## 🔹 Experimental comparison: CPSO vs PSO vs GA
 
 To validate the effectiveness of **CPSO**, we compared its performance with **PSO** and the **Genetic Algorithm (GA)** on the classic **3D Rastrigin** problem.  
@@ -191,6 +192,38 @@ The library is structured into key modules:
 | `cpso/optimizer.py` | `CPSO` class for a single island |
 | `cpso/parallel/parallelCPSO.py` | Master for island parallelism |
 | `cpso/parallel/worker.py` | Multiprocess worker for distributed optimization |
+
+---
+
+## 🔹 Parallel Comparison: Speedup and Efficiency
+
+We compared the **serial** version of CPSO with the **multi-job parallel** version using different job configurations.  
+The graphs show:
+
+- **Speedup**: ratio between the runtime of the serial version and that of the parallel version.  
+- **Efficiency**: speedup normalized by the number of jobs, measuring how well the parallelization scales.
+
+<div align="center">
+
+<table>
+<tr>
+<td><img src="img/Speedup_CPSO.png" alt="Speedup CPSO" width="400"/></td>
+<td><img src="img/Efficency_CPSO.png" alt="Efficiency CPSO" width="400"/></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align:center; font-style: italic; font-size: 0.9em;">
+Speedup and efficiency of the parallel CPSO version as a function of the number of jobs. Notice that beyond a certain number of jobs efficiency decreases due to overhead and core saturation.
+</td>
+</tr>
+</table>
+
+</div>
+
+> ⚠️ **Interpretation of the results**
+>
+> - **Speedup** increases up to a certain number of jobs (typically up to the number of physical cores available).  
+> - **Efficiency** tends to decrease when exceeding the optimal number of jobs due to **synchronization overhead** and reduction of particles per island.  
+> - On a Mac M1, the best compromise between execution time and solution quality is achieved with 4 to 8 jobs.
 
 ---
 

@@ -200,7 +200,6 @@ La libreria è strutturata in moduli chiave:
 
 ## 🔹 Confronto parallelo: Speedup ed Efficienza
 
-
 Abbiamo confrontato la versione **seriale** di CPSO con la versione **parallela multi-job** utilizzando diverse configurazioni di job.  
 I grafici riportano:
 
@@ -228,7 +227,6 @@ Speedup ed efficienza della versione parallela di CPSO al variare del numero di 
 > - Lo **speedup** cresce fino a un certo numero di job (tipicamente fino al numero di core fisici disponibili).  
 > - L’**efficienza** tende a decrescere quando si supera il numero ottimale di job a causa di **overhead di sincronizzazione** e riduzione delle particelle per isola.  
 > - Su Mac M1, il miglior compromesso tra tempo di esecuzione e qualità della soluzione si ottiene tra 4 e 8 job.
-
 
 ---
 
