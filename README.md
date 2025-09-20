@@ -160,8 +160,6 @@ I coefficienti $c_1^k, c_2^k$ sono determinati dalle condizioni iniziali per gar
 
 ---
 
----
-
 ## 🔹 Confronto sperimentale: CPSO vs PSO vs GA
 
 Per validare l’efficacia di **CPSO**, abbiamo confrontato le performance con **PSO** e **Genetic Algorithm (GA)** sul problema classico **Rastrigin 3D**.  
@@ -186,10 +184,6 @@ L’esperimento misura la **probabilità di successo** ( $\hat{p}$ ) e il **temp
 
 </div>
 
-
----
-
-
 ---
 
 ## 🔹 Implementazione
@@ -202,6 +196,40 @@ La libreria è strutturata in moduli chiave:
 | `cpso/parallel/parallelCPSO.py` | Master per parallelismo a isole |
 | `cpso/parallel/worker.py` | Worker multiprocess per ottimizzazione distribuita |
 
+--- 
+
+## 🔹 Confronto parallelo: Speedup ed Efficienza
+
+
+Abbiamo confrontato la versione **seriale** di CPSO con la versione **parallela multi-job** utilizzando diverse configurazioni di job.  
+I grafici riportano:
+
+- **Speedup**: rapporto tra il tempo della versione seriale e quello della versione parallela.  
+- **Efficienza**: speedup normalizzato per il numero di job, misura quanto bene il parallelismo scala.
+
+<div align="center">
+
+<table>
+<tr>
+<td><img src="img/Speedup_CPSO.png" alt="Speedup CPSO" width="400"/></td>
+<td><img src="img/Efficency_CPSO.png" alt="Efficiency CPSO" width="400"/></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align:center; font-style: italic; font-size: 0.9em;">
+Speedup ed efficienza della versione parallela di CPSO al variare del numero di job. Notare come oltre un certo numero di job l'efficienza diminuisce a causa di overhead e saturazione dei core.
+</td>
+</tr>
+</table>
+
+</div>
+
+<div style="border-left: 4px solid red; padding: 12px 15px; background-color: #ffe6e6; margin: 10px 0; font-size: 14px; line-height: 1.6;">
+<strong>⚠️ Interpretazione dei risultati:</strong>
+
+<p>Lo <strong>speedup</strong> cresce fino a un certo numero di job (tipicamente fino al numero di core fisici disponibili).</p>
+<p>L’<strong>efficienza</strong> tende a decrescere quando si supera il numero ottimale di job a causa di <strong>overhead di sincronizzazione</strong> e riduzione delle particelle per isola.</p>
+<p>Su Mac M1, il miglior compromesso tra tempo di esecuzione e qualità della soluzione si ottiene tra 4 e 8 job.</p>
+</div>
 
 ---
 
