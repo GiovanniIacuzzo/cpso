@@ -64,7 +64,7 @@ def run_mlp_optimization(dim, particles, max_iters, sync_interval, n_jobs_list, 
         best_costs = []
         times = []
         for _ in range(n_repeats):
-            options = {"c1": 2.05, "c2": 2.05, "w": 0.7, "particles": particles}
+            options = {"c1": 2.05, "c2": 2.05, "mu_max": 0.9, "mu_max": 0.3, "particles": particles}
 
             cpso = ParallelCPSO_GPU(
                 mlp_objective_fn,
@@ -101,7 +101,7 @@ def main():
     np.random.seed(0)
 
     dim = sum(p.numel() for p in SimpleMLP().parameters())
-    particles = 2500
+    particles = 1100
     max_iters = 1000
     sync_interval = 20
     n_jobs_list = [1, 4, 10, 20]
