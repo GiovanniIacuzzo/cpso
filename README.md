@@ -189,11 +189,7 @@ Controlla che tutto sia installato correttamente:
 python -c "import numpy, matplotlib, torch, tqdm; print('OK')"
 ```
 
-Adesso puoi lanciare i test:
-
-```bash
-python run_benchmarks.py
-```
+Adesso puoi lanciare i test!
 
 ---
 
