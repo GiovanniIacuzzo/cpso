@@ -174,36 +174,67 @@ class CPSO:
         omega2 = self.Cc * r1 + self.Sc * r2
         omega = torch.sqrt(omega2)
 
-        # --- Inertia weight and damping ---
-        mu = self.mu_max - ((self.mu_max - self.mu_min) / (sub_interval * self.dt)) * (iter_idx) * self.dt
+        # --- Inertia weight (linear decay) ---
+        mu = self.mu_max - (self.mu_max - self.mu_min) * (iter_idx / sub_interval)
+
+        # --- Damping ratio ---
         zeta = (1 - mu) / (2 * omega)
         t = (iter_idx + 1) * self.dt
 
-        # --- Harmonic oscillator eigenvalues ---
-        sqrt_term = torch.sqrt(torch.clamp(zeta ** 2 - 1, min=1e-8))
-        lambda1 = -omega * (zeta + sqrt_term)
-        lambda2 = -omega * (zeta - sqrt_term)
-
-        # --- Driving force ---
-        fk = (self.Cc * r1 * self.best_positions) + (self.Sc * r2 * self.global_best_position.unsqueeze(0))
+        # --- Driving force: attraction toward pbest and gbest ---
+        fk = (self.Cc * r1 * (self.best_positions - self.positions)) \
+        + (self.Sc * r2 * (self.global_best_position.unsqueeze(0) - self.positions))
         fk_omega = fk / omega2
 
-        # --- Update positions and velocities ---
-        if torch.mean(torch.abs(lambda1 - lambda2)) < 1e-8:
-            # Critically damped case
-            lambda_val = lambda1
-            c1 = ((self.positions - fk_omega) * (1 + lambda_val * t) - self.velocities * t)
-            c2 = self.velocities - (self.positions - fk_omega) * lambda_val
-            new_positions = (c1 + c2 * t) * torch.exp(lambda_val * t) + fk_omega
-            new_velocities = c2 * torch.exp(lambda_val * t) + (c1 + c2 * t) * torch.exp(lambda_val * t) * lambda_val
-        else:
-            # Underdamped/overdamped case
-            c1 = ((self.positions - fk_omega) * lambda2 - self.velocities) / (lambda2 - lambda1)
-            c2 = (self.velocities - (self.positions - fk_omega) * lambda1) / (lambda2 - lambda1)
-            new_positions = c1 * torch.exp(lambda1 * t) + c2 * torch.exp(lambda2 * t) + fk_omega
-            new_velocities = c1 * lambda1 * torch.exp(lambda1 * t) + c2 * lambda2 * torch.exp(lambda2 * t)
+        # --- Handle damping regimes ---
+        underdamped = (zeta < 1).squeeze()
+        overdamped = ~underdamped
 
-        # --- Add noise and clamp to bounds ---
+        new_positions = torch.empty_like(self.positions)
+        new_velocities = torch.empty_like(self.velocities)
+
+        # --- Underdamped case (oscillatory) ---
+        if underdamped.any():
+            omega_d = omega[underdamped] * torch.sqrt(1 - zeta[underdamped]**2)
+            pos = self.positions[underdamped]
+            vel = self.velocities[underdamped]
+            fk_om = fk_omega[underdamped]
+
+            # constants A, B from initial conditions
+            A = pos - fk_om
+            B = (vel + zeta[underdamped] * omega[underdamped] * A) / omega_d
+
+            exp_term = torch.exp(-zeta[underdamped] * omega[underdamped] * t)
+            cos_term = torch.cos(omega_d * t)
+            sin_term = torch.sin(omega_d * t)
+
+            new_positions[underdamped] = fk_om + exp_term * (A * cos_term + B * sin_term)
+            new_velocities[underdamped] = exp_term * (
+                -zeta[underdamped] * omega[underdamped] * (A * cos_term + B * sin_term)
+                - A * omega_d * sin_term
+                + B * omega_d * cos_term
+            )
+
+        # --- Overdamped/critically damped case ---
+        if overdamped.any():
+            sqrt_term = torch.sqrt(zeta[overdamped]**2 - 1)
+            lambda1 = -omega[overdamped] * (zeta[overdamped] + sqrt_term)
+            lambda2 = -omega[overdamped] * (zeta[overdamped] - sqrt_term)
+
+            pos = self.positions[overdamped]
+            vel = self.velocities[overdamped]
+            fk_om = fk_omega[overdamped]
+
+            c1 = ((pos - fk_om) * lambda2 - vel) / (lambda2 - lambda1)
+            c2 = (vel - (pos - fk_om) * lambda1) / (lambda2 - lambda1)
+
+            new_positions[overdamped] = c1 * torch.exp(lambda1 * t) + c2 * torch.exp(lambda2 * t) + fk_om
+            new_velocities[overdamped] = (
+                c1 * lambda1 * torch.exp(lambda1 * t) +
+                c2 * lambda2 * torch.exp(lambda2 * t)
+            )
+
+        # --- Add noise and clamp ---
         new_positions = new_positions + self.epsilon * torch.randn_like(new_positions)
         new_positions = torch.max(torch.min(new_positions, self.VarMax), self.VarMin)
 
@@ -211,7 +242,8 @@ class CPSO:
             mv = float(self.max_velocity)
             new_velocities = torch.clamp(new_velocities, -mv, mv)
         else:
-            new_velocities = torch.clamp(new_velocities, -1.0, 1.0)
+            vmax = 0.2 * (self.VarMax - self.VarMin)  # dynamic vmax ~20% of search range
+            new_velocities = torch.max(torch.min(new_velocities, vmax), -vmax)
 
         self.positions = new_positions
         self.velocities = new_velocities
