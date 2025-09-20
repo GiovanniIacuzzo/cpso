@@ -12,7 +12,7 @@ Riferimento scientifico: [[Optimization Letters]](https://link.springer.com/arti
 
 <div align="center">
 
-<img src="cpso_animation.gif" alt="CPSO Animation" width="400"/>
+<img src="img/cpso_animation.gif" alt="CPSO Animation" width="400"/>
 
 <p style="text-align:center; font-style: italic; font-size: 0.9em;">
 Animazione illustrativa del comportamento di uno sciame di particelle in CPSO.
