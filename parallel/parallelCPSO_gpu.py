@@ -27,7 +27,7 @@ class ParallelCPSO_GPU:
             self.device = torch.device(device)
 
         self.options["n_jobs"] = self.n_jobs
-        print(f"[ParallelCPSO_GPU] Using device: {self.device}")
+        # print(f"[ParallelCPSO_GPU] Using device: {self.device}")
 
     def run(self, max_iters=100, return_history=True):
         queue_in = [mp.Queue() for _ in range(self.n_jobs)]
@@ -46,7 +46,8 @@ class ParallelCPSO_GPU:
 
         global_history = []
 
-        # ⏱ Avvio del timer
+        print(f"Sto eseguendo con {self.n_jobs} job con particelle: {self.options.get('particles')}")
+
         t0 = time.time()
 
         for iter_idx in range(max_iters):
@@ -66,11 +67,11 @@ class ParallelCPSO_GPU:
 
                 global_history.append(migrant[0])
 
-        # ⏱ Stop del timer: dopo che tutti i processi hanno terminato
         for p in processes:
             p.join()
         t1 = time.time()
         elapsed = t1 - t0
+        print(f"Con n_job: {self.n_jobs}, impiego un tempo di {elapsed:.2f} secondi")
 
         # Risultati finali
         final_results = [q.get() for q in queue_out]

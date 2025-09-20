@@ -55,7 +55,7 @@ class CPSO:
         self.global_best_cost = float(self.costs[best_idx].item())
         self.history = [self.global_best_cost]
 
-        self.log(f"[CPSO-{self.island_id}] Avvio con {self.particles} particelle (dim={self.dim})")
+        # self.log(f"[CPSO-{self.island_id}] Avvio con {self.particles} particelle (dim={self.dim})")
 
     def evaluate_population(self, positions: torch.Tensor) -> torch.Tensor:
         costs = self.objective_fn(positions)

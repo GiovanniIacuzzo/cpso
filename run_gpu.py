@@ -32,8 +32,6 @@ def run_benchmark_gpu(fn_name, objective_fn, dim, particles, max_iters, sync_int
     if device is None:
         if torch.cuda.is_available():
             device = torch.device("cuda")
-        elif torch.backends.mps.is_available():
-            device = torch.device("mps")
         else:
             device = torch.device("cpu")
     print(f"[{fn_name}] Usando device: {device}")
@@ -47,17 +45,7 @@ def run_benchmark_gpu(fn_name, objective_fn, dim, particles, max_iters, sync_int
                                      n_jobs=n_jobs, sync_interval=sync_interval,
                                      migration_strategy="best", device=device)
 
-            # ⏱ Timer corretto solo per esecuzione parallela
-            if device.type == "cuda":
-                start = torch.cuda.Event(enable_timing=True)
-                end = torch.cuda.Event(enable_timing=True)
-                start.record()
-                (best_cost, best_pos), history, elapsed = cpso.run(max_iters=max_iters, return_history=True)
-                end.record()
-                torch.cuda.synchronize()
-                elapsed = start.elapsed_time(end) / 1000.0
-            else:
-                (best_cost, best_pos), history, elapsed = cpso.run(max_iters=max_iters, return_history=True)
+            (best_cost, best_pos), history, elapsed = cpso.run(max_iters=max_iters, return_history=True)
 
             best_costs.append(best_cost)
             times.append(elapsed)
