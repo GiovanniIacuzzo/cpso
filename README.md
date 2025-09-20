@@ -160,10 +160,35 @@ I coefficienti $c_1^k, c_2^k$ sono determinati dalle condizioni iniziali per gar
 
 ---
 
-### Vantaggi di CPSO
-- Convergenza più veloce.  
-- Maggior robustezza in problemi multimodali (es. Rastrigin).  
-- Migliori risultati rispetto a PSO e GA.
+---
+
+## 🔹 Confronto sperimentale: CPSO vs PSO vs GA
+
+Per validare l’efficacia di **CPSO**, abbiamo confrontato le performance con **PSO** e **Genetic Algorithm (GA)** sul problema classico **Rastrigin 3D**.  
+L’esperimento misura la **probabilità di successo** ( $\hat{p}$ ) e il **tempo computazionale** al variare del numero di particelle/individui.
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center">
+<img src="img/convergenza_CPSO_PSO_GA_Rastrigin.png" alt="Probabilità di successo" width="400"/>
+<br>
+<em>Probabilità stimata di trovare il minimo globale</em>
+</td>
+<td align="center">
+<img src="img/Tempo_computazionale.png" alt="Tempo computazionale" width="400"/>
+<br>
+<em>Tempo medio di calcolo (s) al variare delle particelle</em>
+</td>
+</tr>
+</table>
+
+</div>
+
+
+---
+
 
 ---
 

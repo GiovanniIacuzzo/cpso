@@ -156,11 +156,29 @@ $$
 The coefficients $c_1^k, c_2^k$ are determined by the initial conditions to ensure continuity between intervals.
 
 ---
+## 🔹 Experimental comparison: CPSO vs PSO vs GA
 
-### Advantages of CPSO
-- Faster convergence.
-- Greater robustness in multimodal problems (e.g., Rastrigin).
-- Better results compared to PSO and GA.
+To validate the effectiveness of **CPSO**, we compared its performance with **PSO** and the **Genetic Algorithm (GA)** on the classic **3D Rastrigin** problem.  
+The experiment measures the **success probability** ($\hat{p}$) and the **computational time** as a function of the number of particles/individuals.
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center">
+<img src="img/convergenza_CPSO_PSO_GA_Rastrigin.png" alt="Probabilità di successo" width="400"/>
+<br>
+<em>Estimated probability of finding the global minimum</em>
+</td>
+<td align="center">
+<img src="img/Tempo_computazionale.png" alt="Tempo computazionale" width="400"/>
+<br>
+<em>Average calculation time (s) as the number of particles varies</em>
+</td>
+</tr>
+</table>
+
+</div>
 
 ---
 
