@@ -5,6 +5,8 @@
 [![GitHub stars](https://img.shields.io/github/stars/GiovanniIacuzzo/cpso?style=social)]()
 [![GitHub forks](https://img.shields.io/github/forks/GiovanniIacuzzo/cpso?style=social)]()
 
+<p align="center"> This is the **Italian version by default**. Switch to: <a href="README_En.md">🇬🇧 English</a> </p>
+
 ✨ **Continuous Particle Swarm Optimization (CPSO)** è una potente variante del classico PSO con supporto a **parallelismo a isole** in Python.  
 Riferimento scientifico: [[Optimization Letters]](https://link.springer.com/article/10.1007/s11590-020-01671-3).
 
