@@ -39,7 +39,6 @@ dove:
 - $p_{ib}$ = best personale  
 - $p_{gb}$ = best globale  
 
-
 ---
 
 ## 🔹 Continuous PSO (CPSO): formulazione matematica

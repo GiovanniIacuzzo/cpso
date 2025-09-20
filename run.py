@@ -27,7 +27,7 @@ benchmark_functions = {
     "Ackley": ackley_fn
 }
 
-# --- Test runner scientifico ---
+# --- Test runner ---
 def run_benchmark(fn_name, objective_fn, dim, particles, max_iters, sync_interval, n_jobs_list, n_repeats=3):
     results = {}
     for n_jobs in n_jobs_list:
@@ -59,7 +59,6 @@ def run_benchmark(fn_name, objective_fn, dim, particles, max_iters, sync_interva
         }
     return results
 
-# --- Main scientific benchmark ---
 def main():
     dim = 100
     particles = 500

@@ -37,7 +37,7 @@ def callback(c, iter_idx):
 # Run CPSO con callback
 cpso.run(max_iters=100, callback=callback)
 
-positions_history = np.array(positions_history)  # shape: (iters, particles, dim)
+positions_history = np.array(positions_history)
 
 # --- Setup animazione ---
 fig, ax = plt.subplots(figsize=(6,6))

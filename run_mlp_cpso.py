@@ -32,7 +32,7 @@ class SimpleMLP(torch.nn.Module):
 
 
 # ============================================================
-# 3. Funzione obiettivo GLOBALE (picklable!)
+# 3. Funzione obiettivo GLOBALE
 # ============================================================
 def mlp_objective_fn(particles):
     costs = []

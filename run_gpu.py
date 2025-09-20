@@ -28,7 +28,7 @@ benchmark_functions = {
 # --- Runner GPU/MPS multipiattaforma ---
 def run_benchmark_gpu(fn_name, objective_fn, dim, particles, max_iters, sync_interval, n_jobs_list, n_repeats=3, device=None):
     results = {}
-    # Rilevamento device automatico
+    # Rilevamento device
     if device is None:
         if torch.cuda.is_available():
             device = torch.device("cuda")
