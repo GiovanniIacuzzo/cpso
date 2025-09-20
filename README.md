@@ -2,11 +2,14 @@
 
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)]()
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![GitHub stars](https://img.shields.io/github/stars/GiovanniIacuzzo/cpso?style=social)]()
+[![GitHub forks](https://img.shields.io/github/forks/GiovanniIacuzzo/cpso?style=social)]()
 
+✨ **Continuous Particle Swarm Optimization (CPSO)** è una potente variante del classico PSO con supporto a **parallelismo a isole** in Python.  
+Riferimento scientifico:  [[Optimization Letters]](https://link.springer.com/article/10.1007/s11590-020-01671-3).
 
-
-Implementazione del **Continuous Particle Swarm Optimization (CPSO)** con supporto a **parallelismo a isole** in Python.  
-[[Optimization Letters]](https://link.springer.com/article/10.1007/s11590-020-01671-3).
+![CPSO Animation](cpso_animation.gif)  
+*Animazione illustrativa del comportamento di uno sciame di particelle in CPSO.*
 
 ---
 
@@ -147,8 +150,6 @@ $$
 
 I coefficienti $c_1^k, c_2^k$ sono determinati dalle condizioni iniziali per garantire continuità tra gli intervalli.
 
-
-
 ---
 
 ### Vantaggi di CPSO
@@ -160,10 +161,15 @@ I coefficienti $c_1^k, c_2^k$ sono determinati dalle condizioni iniziali per gar
 
 ## 🔹 Implementazione
 
-La libreria è composta da tre moduli principali:
+La libreria è strutturata in moduli chiave:
 
-- `cpso/optimizer.py` → implementa la classe `CPSO` per singola isola.  
-- `cpso/parallel/parallelCPSO.py`, `cpso/parallel/worker.py` → implementa `master()` e `worker()` per il parallelismo a isole (multi-processo).  
+| Modulo | Funzione |
+|--------|---------|
+| `cpso/optimizer.py` | Classe `CPSO` per singola isola |
+| `cpso/parallel/parallelCPSO.py` | Master per parallelismo a isole |
+| `cpso/parallel/worker.py` | Worker multiprocess per ottimizzazione distribuita |
+
+
 ---
 
 ## 🔹 Installazione
