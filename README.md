@@ -162,7 +162,8 @@ I coefficienti $c_1^k, c_2^k$ sono determinati dalle condizioni iniziali per gar
 
 ## 🔹 Confronto sperimentale: CPSO vs PSO vs GA
 
-Per validare l’efficacia di **CPSO**, abbiamo confrontato le performance con **PSO** e **Genetic Algorithm (GA)** sul problema classico **Rastrigin 3D**.  
+Per validare l’efficacia di **CPSO**, abbiamo confrontato le performance con **PSO** ([PySwarms](https://pyswarms.readthedocs.io/en/latest/)) e **Genetic Algorithm (GA)** ([DEAP](https://deap.readthedocs.io/en/master/)) sul problema classico **Rastrigin 3D**.
+ 
 L’esperimento misura la **probabilità di successo** ( $\hat{p}$ ) e il **tempo computazionale** al variare del numero di particelle/individui.
 
 <div align="center">
