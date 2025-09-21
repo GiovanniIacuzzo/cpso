@@ -33,9 +33,11 @@ class CPSO:
         Minimum improvement threshold for early stopping.
     early_patience : int
         Number of iterations with insufficient improvement before stopping.
+    constraints_fn : callable or None
+        Optional function to enforce constraints on particle positions.
     """
 
-    def __init__(self, objective_fn, dim, lb, ub, options, device="cpu", island_id=0, lock=None):
+    def __init__(self, objective_fn, dim, lb, ub, options, device="cpu", island_id=0, lock=None, constraints_fn=None):
         """
         Initialize the CPSO optimizer.
 
@@ -69,12 +71,15 @@ class CPSO:
             ID of the island for parallel execution.
         lock : multiprocessing.Lock, optional
             Optional lock for thread-safe operations in parallel mode.
+        constraints_fn : callable, optional
+            Function that returns True if a position is valid.
         """
         self.objective_fn = objective_fn
         self.dim = dim
         self.device = torch.device(device)
         self.island_id = island_id
         self.lock = lock
+        self.constraints_fn = constraints_fn
 
         # --- Hyperparameters ---
         self.total_particles = int(options.get("particles", 30))
@@ -108,8 +113,16 @@ class CPSO:
         self.positions = self.VarMin + (self.VarMax - self.VarMin) * torch.rand(
             (self.particles, dim), generator=self.generator, device=self.device
         )
-        self.velocities = 0.1 * (2 * torch.rand((self.particles, dim), generator=self.generator, device=self.device) - 1)
 
+        # --- Apply initial constraints ---
+        if self.constraints_fn is not None:
+            for i in range(self.particles):
+                while not self.constraints_fn(self.positions[i]):
+                    self.positions[i] = self.VarMin + (self.VarMax - self.VarMin) * torch.rand(
+                        (dim,), generator=self.generator, device=self.device
+                    )
+
+        self.velocities = 0.1 * (2 * torch.rand((self.particles, dim), generator=self.generator, device=self.device) - 1)
         if self.max_velocity is not None:
             mv = float(self.max_velocity)
             self.velocities = torch.clamp(self.velocities, -mv, mv)
@@ -124,6 +137,17 @@ class CPSO:
         self.global_best_cost = float(self.costs[best_idx].item())
         self.history = [self.global_best_cost]
 
+        self._log(1, f"[Init] Island {self.island_id} | Best initial cost: {self.global_best_cost:.6f}")
+        self._log(2, f"Initial positions:\n{self.positions}")
+        self._log(2, f"Initial velocities:\n{self.velocities}")
+
+    def _log(self, level: int, message: str):
+        """
+        Utility function for logging based on verbosity level.
+        """
+        if self.verbose >= level:
+            print(message)
+        
     def evaluate_population(self, positions: torch.Tensor) -> torch.Tensor:
         """
         Evaluate the objective function for all particles.
@@ -142,20 +166,6 @@ class CPSO:
         if not isinstance(costs, torch.Tensor):
             costs = torch.tensor(np.asarray(costs), device=self.device)
         return costs.to(self.device).flatten()
-
-    def log(self, msg: str, level: int = 1):
-        """
-        Print a message based on verbosity level.
-
-        Parameters
-        ----------
-        msg : str
-            Message to print.
-        level : int
-            Verbosity level required to print the message.
-        """
-        if self.verbose >= level:
-            print(msg, flush=True)
 
     def update(self, iter_idx, sub_interval):
         """
@@ -183,7 +193,7 @@ class CPSO:
 
         # --- Driving force: attraction toward pbest and gbest ---
         fk = (self.Cc * r1 * (self.best_positions - self.positions)) \
-        + (self.Sc * r2 * (self.global_best_position.unsqueeze(0) - self.positions))
+             + (self.Sc * r2 * (self.global_best_position.unsqueeze(0) - self.positions))
         fk_omega = fk / omega2
 
         # --- Handle damping regimes ---
@@ -193,7 +203,11 @@ class CPSO:
         new_positions = torch.empty_like(self.positions)
         new_velocities = torch.empty_like(self.velocities)
 
-        # --- Underdamped case (oscillatory) ---
+        self._log(2, f"--- Iter {iter_idx+1}/{sub_interval} ---")
+        self._log(2, f"Positions before update:\n{self.positions}")
+        self._log(2, f"Velocities before update:\n{self.velocities}")
+
+        # --- Underdamped ---
         if underdamped.any():
             omega_d = omega[underdamped] * torch.sqrt(1 - zeta[underdamped]**2)
             pos = self.positions[underdamped]
@@ -203,11 +217,9 @@ class CPSO:
             # constants A, B from initial conditions
             A = pos - fk_om
             B = (vel + zeta[underdamped] * omega[underdamped] * A) / omega_d
-
             exp_term = torch.exp(-zeta[underdamped] * omega[underdamped] * t)
             cos_term = torch.cos(omega_d * t)
             sin_term = torch.sin(omega_d * t)
-
             new_positions[underdamped] = fk_om + exp_term * (A * cos_term + B * sin_term)
             new_velocities[underdamped] = exp_term * (
                 -zeta[underdamped] * omega[underdamped] * (A * cos_term + B * sin_term)
@@ -215,19 +227,16 @@ class CPSO:
                 + B * omega_d * cos_term
             )
 
-        # --- Overdamped/critically damped case ---
+        # --- Overdamped / critically damped ---
         if overdamped.any():
             sqrt_term = torch.sqrt(zeta[overdamped]**2 - 1)
             lambda1 = -omega[overdamped] * (zeta[overdamped] + sqrt_term)
             lambda2 = -omega[overdamped] * (zeta[overdamped] - sqrt_term)
-
             pos = self.positions[overdamped]
             vel = self.velocities[overdamped]
             fk_om = fk_omega[overdamped]
-
-            c1 = ((pos - fk_om) * lambda2 - vel) / (lambda2 - lambda1)
-            c2 = (vel - (pos - fk_om) * lambda1) / (lambda2 - lambda1)
-
+            c1 = ((pos - fk_om) * lambda2 - vel) / ((lambda2 - lambda1) * torch.exp(lambda1 * t))
+            c2 = (vel - (pos - fk_om) * lambda1) / ((lambda2 - lambda1) * torch.exp(lambda2 * t))
             new_positions[overdamped] = c1 * torch.exp(lambda1 * t) + c2 * torch.exp(lambda2 * t) + fk_om
             new_velocities[overdamped] = (
                 c1 * lambda1 * torch.exp(lambda1 * t) +
@@ -238,11 +247,28 @@ class CPSO:
         new_positions = new_positions + self.epsilon * torch.randn_like(new_positions)
         new_positions = torch.max(torch.min(new_positions, self.VarMax), self.VarMin)
 
+        # --- Apply custom constraints ---
+        if self.constraints_fn is not None:
+            for i in range(self.particles):
+                if not self.constraints_fn(new_positions[i]):
+                    valid = False
+                    attempts = 0
+                    while not valid and attempts < 100:
+                        candidate = self.VarMin + (self.VarMax - self.VarMin) * torch.rand(
+                            (self.dim,), generator=self.generator, device=self.device
+                        )
+                        if self.constraints_fn(candidate):
+                            new_positions[i] = candidate
+                            valid = True
+                        attempts += 1
+                    if not valid:
+                        new_positions[i] = torch.max(torch.min(new_positions[i], self.VarMax), self.VarMin)
+
         if self.max_velocity is not None:
             mv = float(self.max_velocity)
             new_velocities = torch.clamp(new_velocities, -mv, mv)
         else:
-            vmax = 0.2 * (self.VarMax - self.VarMin)  # dynamic vmax ~20% of search range
+            vmax = 0.2 * (self.VarMax - self.VarMin)
             new_velocities = torch.max(torch.min(new_velocities, vmax), -vmax)
 
         self.positions = new_positions
@@ -262,6 +288,11 @@ class CPSO:
         if float(min_cost.item()) < self.global_best_cost:
             self.global_best_cost = float(min_cost.item())
             self.global_best_position = self.positions[min_idx].clone()
+
+        self._log(1, f"[Iter {iter_idx+1}] Best Cost: {self.global_best_cost:.6f}")
+        self._log(2, f"Positions after update:\n{self.positions}")
+        self._log(2, f"Velocities after update:\n{self.velocities}")
+        self._log(2, f"Costs:\n{self.costs}")
 
         self.history.append(self.global_best_cost)
 
@@ -284,6 +315,8 @@ class CPSO:
         patience_counter = 0
         prev_best = self.global_best_cost
 
+        self._log(1, f"[Run] Starting optimization for {max_iters} iterations on island {self.island_id}")
+
         for iter_idx in range(max_iters):
             self.update(iter_idx, max_iters)
 
@@ -299,7 +332,8 @@ class CPSO:
                 prev_best = self.global_best_cost
 
             if patience_counter >= self.early_patience:
-                self.log(f"[CPSO-{self.island_id}] Early stopping at iteration {iter_idx+1}")
+                self._log(1, f"[CPSO-{self.island_id}] Early stopping at iteration {iter_idx+1}")
                 break
 
+        self._log(1, f"[Run] Finished. Best cost: {self.global_best_cost:.6f}")
         return self.global_best_cost, self.global_best_position.detach().cpu().numpy(), self.history
