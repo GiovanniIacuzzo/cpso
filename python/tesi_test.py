@@ -2,7 +2,7 @@ import pyswarms as ps
 from deap import base, creator, tools, algorithms
 import numpy as np
 import time
-from optimizer import CPSO
+from python.optimizer import CPSO
 import matplotlib.pyplot as plt
 
 def rastrigin(X):

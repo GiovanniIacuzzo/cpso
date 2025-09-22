@@ -9,7 +9,7 @@ def sphere(x):
     return torch.sum(x**2, dim=1)
 
 # --- CPSO importato o definito qui ---
-from optimizer import CPSO
+from python.optimizer import CPSO
 
 # --- Setup CPSO ---
 dim = 2

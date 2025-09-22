@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from optimizer import CPSO
+from python.optimizer import CPSO
 
 # --- Funzione di test ---
 def rastrigin(X):
