@@ -54,12 +54,12 @@ classdef CPSO < handle
             self.particles = max(1, floor(self.total_particles / num_islands));
             
             % Boundaries
-            if numel(lb) == 1
+            if isscalar(lb)
                 self.VarMin = lb * ones(1, dim);
             else
                 self.VarMin = lb(:)';
             end
-            if numel(ub) == 1
+            if isscalar(ub)
                 self.VarMax = ub * ones(1, dim);
             else
                 self.VarMax = ub(:)';
