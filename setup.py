@@ -4,5 +4,8 @@ setup(
     name="myCPSO",
     version="1.0",
     packages=find_packages(),
-    py_modules=["optimizer"],
+    install_requires=[
+        "torch",
+        "numpy",
+    ],
 )
