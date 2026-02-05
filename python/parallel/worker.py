@@ -1,5 +1,5 @@
 import torch
-from python.optimizer import CPSO
+from optimizer import CPSO
 
 def worker_process(island_id, objective_fn, dim, lb, ub, options,
                    max_iters, sync_interval, queue_in, queue_out, device="cpu"):
