@@ -169,6 +169,13 @@ classdef CPSO < handle
                 self.global_best_position = self.positions(idx, :);
             end
             self.history(end+1) = self.global_best_cost;
+            
+            % ---------------------------------------------------------
+            % 9. LOGGING LATO CONSOLE
+            % ---------------------------------------------------------
+            pos_str = mat2str(round(self.global_best_position, 4));
+            fprintf('Iterazione %03d/%03d | Miglior Costo: %.4e | Posizione: %s\n', ...
+                k, N_max, self.global_best_cost, pos_str);
         end
         
         function costs = evaluate_population(self, p)
@@ -187,13 +194,23 @@ classdef CPSO < handle
              end
         end
         
-        function [best_cost, best_pos] = run_local(self, max_iters)
-             % Metodo helper per testare CPSO senza parallelismo
-             for i = 1:max_iters
-                 self.update(i, max_iters);
-             end
-             best_cost = self.global_best_cost;
-             best_pos = self.global_best_position;
+        function [best_cost, best_pos, history] = run_local(self, max_iters)
+            % Metodo helper per testare CPSO senza parallelismo
+            
+            % Preallocazione del vettore history
+            history = zeros(1, max_iters);
+            
+            for i = 1:max_iters
+                % Esegue l'aggiornamento dello sciame per l'iterazione corrente
+                self.update(i, max_iters);
+                
+                % Salva la fitness globale corrente nella cronologia
+                history(i) = self.global_best_cost;
+            end
+            
+            % Assegnazione degli output finali
+            best_cost = self.global_best_cost;
+            best_pos = self.global_best_position;
         end
     end
 end

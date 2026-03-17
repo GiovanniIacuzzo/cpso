@@ -114,7 +114,6 @@ classdef ParallelCPSO < handle
                 local_opts.n_jobs = numlabs; 
                 
                 % Istanziazione Solver Fisico (CPSO)
-                % Nota: Il solver userà internamente il RandStream configurato sopra.
                 solver = CPSO(self.objective_fn, self.dim, self.lb, self.ub, local_opts);
                 
                 % Allocazione Memoria (Condizionale per risparmio RAM)
