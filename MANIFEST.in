@@ -1,0 +1,4 @@
+include CITATION.cff VERSION
+recursive-include python/tests *.py
+recursive-include tests/reference *.csv
+include examples/python/*.py

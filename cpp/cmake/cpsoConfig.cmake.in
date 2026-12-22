@@ -1,0 +1,4 @@
+@PACKAGE_INIT@
+include("${CMAKE_CURRENT_LIST_DIR}/cpsoTargets.cmake")
+set(cpso_VERSION_STRING "@CPSO_VERSION@")
+check_required_components(cpso)

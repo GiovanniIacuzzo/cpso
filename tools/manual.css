@@ -1,0 +1,64 @@
+* { box-sizing:border-box }
+:root { --ink:#142c40; --muted:#506474; --line:#d5e0e5; --sea:#006b68; --fog:#f3f7f8 }
+body { margin:0; color:var(--ink); background:white; font:16px/1.65 system-ui,-apple-system,sans-serif }
+a { color:var(--sea); text-decoration-thickness:1px; text-underline-offset:.2em }
+a:hover { text-decoration-thickness:2px }
+.skip { position:absolute; left:-10000px }
+.skip:focus { left:1em; background:white }
+header { background:#122f43; color:#d5eaf1 }
+header div,.layout { max-width:1210px; margin:auto; padding:0 40px }
+header div { height:68px; display:flex; align-items:center; gap:20px; font-size:14px }
+header a { color:white; text-decoration:none }
+.brand { font-size:24px; font-weight:750; letter-spacing:.06em }
+header span { border-left:1px solid #7694a6; padding-left:20px; font-variant-numeric:tabular-nums }
+.repo { margin-left:auto }
+.layout { display:grid; grid-template-columns:225px minmax(0,1fr); gap:6% }
+aside { border-right:1px solid var(--line); padding-right:22px }
+nav { position:sticky; top:0; max-height:100vh; overflow-y:auto; padding:16px 0 40px }
+nav h2,.section { font:700 12px/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em }
+nav h2 { margin:21px 0 7px 10px; color:var(--muted) }
+nav a { display:block; padding:5px 10px; font-size:14px; color:#314f60; text-decoration:none }
+nav a:hover { background:var(--fog) }
+nav a[aria-current] { background:#e2f3f0; box-shadow:inset 3px 0 var(--sea); color:#005b56; font-weight:650 }
+main { min-width:0; max-width:820px; padding:45px 0 60px; overflow-wrap:anywhere }
+.section { margin:0; color:var(--sea) }
+h1,h2,h3 { letter-spacing:-.02em; line-height:1.22 }
+h1 { font:600 clamp(2.1rem,4vw,3rem)/1.16 Georgia,serif; margin:.27em 0 .45em }
+h1+p { border-bottom:1px solid var(--line); padding-bottom:18px; font-size:14px }
+main h2 { font-size:1.42rem; margin:1.7em 0 .5em }
+main h3 { font-size:1.08rem; margin:1.5em 0 .4em }
+li { margin:.48em 0 }
+code { font: .9em/1.6 ui-monospace,Menlo,Consolas,monospace; color:#144a60; background:var(--fog); padding:.12em .26em }
+pre { background:#142f40; color:#edfbff; overflow-x:auto; padding:18px 22px; border-radius:5px }
+pre code { color:inherit; background:none; padding:0; font-size:14px }
+blockquote { border-left:3px solid var(--sea); margin:1.2em 0; padding:1px 22px; background:var(--fog) }
+.table { overflow-x:auto; margin:1.1em 0 1.6em }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:15px; line-height:1.55 }
+th { background:#e9f1f3; font-weight:650 }
+th,td { padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top; min-width:8rem }
+math { font-size:1.09em }
+math[display="block"] { overflow-x:auto; max-width:100%; padding:12px 0 }
+footer { margin-top:46px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:1em; padding-top:20px; font-size:14px }
+@media(max-width:780px) {
+  header div,.layout { padding:0 20px }
+  .layout { display:block }
+  aside { border:0; padding:0 }
+  nav { display:flex; overflow:auto; gap:6px; padding:14px 0; border-bottom:1px solid var(--line) }
+  nav h2 { display:none }
+  nav a { white-space:nowrap; background:var(--fog) }
+  main { padding:26px 0 }
+}
+@media print {
+  header,aside,footer,.skip { display:none }
+  .layout { display:block; padding:0 }
+  main { padding:0; max-width:none }
+  body { font-size:11pt }
+  pre { color:black; background:white; white-space:pre-wrap }
+  table { font-size:10pt }
+  tr,pre { break-inside:avoid }
+  h2,h3 { break-after:avoid }
+}
+@media(max-width:500px) {
+  math[display="inline"] { max-width:100%; overflow-x:auto }
+  math[display="block"] { text-align:left; font-size:1em }
+}

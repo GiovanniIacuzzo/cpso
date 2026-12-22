@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.16)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" CPSO_VERSION LIMIT_COUNT 1)
+string(REGEX MATCH "^[0-9]+[.][0-9]+[.][0-9]+" CPSO_NUMERIC "${CPSO_VERSION}")
+project(cpso VERSION ${CPSO_NUMERIC} LANGUAGES CXX)
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+add_library(cpso INTERFACE)
+add_library(cpso::cpso ALIAS cpso)
+target_compile_features(cpso INTERFACE cxx_std_17)
+target_include_directories(cpso INTERFACE
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cpp/include>"
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+
+set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/cpso")
+install(TARGETS cpso EXPORT cpsoTargets)
+install(DIRECTORY cpp/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES LICENSE NOTICE CITATION.cff VERSION DESTINATION ${CMAKE_INSTALL_DATADIR}/cpso)
+install(EXPORT cpsoTargets NAMESPACE cpso:: DESTINATION ${package_dir})
+configure_package_config_file(cpp/cmake/cpsoConfig.cmake.in
+    "${CMAKE_CURRENT_BINARY_DIR}/cpsoConfig.cmake" INSTALL_DESTINATION ${package_dir})
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/cpsoConfig.cmake" DESTINATION ${package_dir})
+if(CPSO_VERSION STREQUAL PROJECT_VERSION)
+    write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/cpsoConfigVersion.cmake"
+        VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/cpsoConfigVersion.cmake" DESTINATION ${package_dir})
+endif()
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    include(CTest)
+    foreach(example quickstart rastrigin19)
+        add_executable(${example} examples/cpp/${example}.cpp)
+        target_link_libraries(${example} PRIVATE cpso::cpso)
+    endforeach()
+    if(BUILD_TESTING)
+        add_executable(cpso_tests cpp/tests/test_cpso.cpp)
+        target_link_libraries(cpso_tests PRIVATE cpso::cpso)
+        add_test(NAME numerical COMMAND cpso_tests "${CMAKE_CURRENT_SOURCE_DIR}/tests/reference")
+        add_test(NAME quickstart COMMAND quickstart)
+        add_test(NAME rastrigin19 COMMAND rastrigin19)
+    endif()
+endif()
