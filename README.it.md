@@ -1,5 +1,12 @@
 # CPSO in italiano
 
+[![DOI 10.5281/zenodo.25520287](https://zenodo.org/badge/DOI/10.5281/zenodo.25520287.svg)](https://doi.org/10.5281/zenodo.25520287)
+[![CPSO v2.0.0](https://img.shields.io/badge/release-v2.0.0-blue)](https://github.com/GiovanniIacuzzo/cpso/releases/tag/v2.0.0)
+[![Verify CPSO](https://github.com/GiovanniIacuzzo/cpso/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GiovanniIacuzzo/cpso/actions/workflows/ci.yml)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/GiovanniIacuzzo/cpso/blob/main/LICENSE)
+
+[Scarica CPSO 2.0.0](https://github.com/GiovanniIacuzzo/cpso/releases/tag/v2.0.0) · [Manuale online](https://giovanniiacuzzo.github.io/cpso/)
+
 [English](README.md) · [Manuale](docs/index.md) · [Guida alla release](docs/release.it.md)
 
 Questa libreria implementa il metodo seriale di [Orlando e Ricciardello](https://doi.org/10.1007/s11590-020-01671-3)
@@ -63,5 +70,5 @@ Consulta [opzioni e formati](docs/api.md) e [integrazione CMake](docs/start.md).
 Leggi le [scelte matematiche](docs/method.md) e i [risultati per seed](docs/experiment.md).
 La configurazione del primo esperimento della Tabella 1 ha prodotto 985 successi
 su 1.000 in Python e C++. La [guida alla citazione](docs/citation.md) distingue
-il DOI dell'articolo da quello da assegnare al software. Per aggiornare in sicurezza
+il DOI dell'articolo dal DOI del software CPSO 2.0.0, [10.5281/zenodo.25520287](https://doi.org/10.5281/zenodo.25520287). Per aggiornare in sicurezza
 una copia locale esistente segui la [procedura di migrazione](docs/release.it.md).

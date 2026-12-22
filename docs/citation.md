@@ -21,7 +21,18 @@ cite the revision actually used. This release has its own numerical conventions.
 
 **Software citation** — Iacuzzo, Giovanni Giuseppe (2026).
 *CPSO: Continuous Particle Swarm Optimization in Python, MATLAB and C++*
-(version 2.0.0) [Computer software]. GitHub, tag `v2.0.0`.
+(version 2.0.0) [Computer software]. Zenodo. [10.5281/zenodo.25520287](https://doi.org/10.5281/zenodo.25520287).
+
+The [GitHub release](https://github.com/GiovanniIacuzzo/cpso/releases/tag/v2.0.0) provides the installation packages and offline manual.
+Zenodo archives the tagged source code.
+
+For a paper using this release, cite both entries in [CITATION.bib](../CITATION.bib).
+
+```latex
+We used the continuous particle swarm optimization method of
+Orlando and Ricciardello~\cite{orlando_ricciardello_2021}
+as implemented in CPSO 2.0.0~\cite{iacuzzo_cpso_200}.
+```
 
 For an archived release, prefer the DOI of the specific Zenodo version.
 For work based on an earlier candidate, record its tag or exact commit.

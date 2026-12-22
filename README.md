@@ -1,5 +1,12 @@
 # CPSO
 
+[![DOI 10.5281/zenodo.25520287](https://zenodo.org/badge/DOI/10.5281/zenodo.25520287.svg)](https://doi.org/10.5281/zenodo.25520287)
+[![CPSO v2.0.0](https://img.shields.io/badge/release-v2.0.0-blue)](https://github.com/GiovanniIacuzzo/cpso/releases/tag/v2.0.0)
+[![Verify CPSO](https://github.com/GiovanniIacuzzo/cpso/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GiovanniIacuzzo/cpso/actions/workflows/ci.yml)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/GiovanniIacuzzo/cpso/blob/main/LICENSE)
+
+[Download CPSO 2.0.0](https://github.com/GiovanniIacuzzo/cpso/releases/tag/v2.0.0) · [Online manual](https://giovanniiacuzzo.github.io/cpso/)
+
 **Continuous Particle Swarm Optimization** · Python, MATLAB and C++17
 
 [Manual](docs/index.md) · [Getting started](docs/start.md) · [Mathematics](docs/method.md) · [Examples](docs/examples.md) · [Citation](docs/citation.md) · [Italiano](README.it.md)
@@ -68,6 +75,7 @@ The [validation guide](docs/verification.md) covers independent matrix-exponenti
 checks. The [experiment](docs/experiment.md) reports all 1,000 seeds, including failures.
 
 When publishing, cite both the original method and the exact software version used.
+For CPSO 2.0.0, use the Zenodo DOI [10.5281/zenodo.25520287](https://doi.org/10.5281/zenodo.25520287).
 See [CITATION.cff](CITATION.cff) and [BibTeX](CITATION.bib).
 
 [Apache-2.0](LICENSE) · [Attribution](NOTICE) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Maintainer guide](docs/release.md)

@@ -53,7 +53,9 @@ def render(site, source):
         ["pandoc", "-f", "gfm+tex_math_dollars", "-t", "html5", "--mathml",
          "--no-highlight", "--wrap=none", "--fail-if-warnings", str(ROOT / source)],
         stdout=subprocess.PIPE, check=True, encoding="utf-8")
-    body = re.sub(r'href="([^"]+)"', link, proc.stdout)
+    # Keep badge links readable offline without fetching external images.
+    body = re.sub(r'<img src="https://[^"]+"[^>]*?alt="([^"]*)"[^>]*>', r'\1', proc.stdout)
+    body = re.sub(r'href="([^"]+)"', link, body)
     body = re.sub(r"<colgroup>.*?</colgroup>", "", body, flags=re.S)
     return body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
 

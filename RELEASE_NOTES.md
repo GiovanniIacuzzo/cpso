@@ -35,4 +35,5 @@ The same numerical code is used in 2.0.0.
 ## Citation and license
 
 Cite the original method and the exact software release used in your study.
+Archive of CPSO 2.0.0 on Zenodo · [10.5281/zenodo.25520287](https://doi.org/10.5281/zenodo.25520287).
 See `CITATION.cff` and `CITATION.bib` in the source archive. Licensed under Apache-2.0.
