@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+type: software
+message: >-
+  Cite the software version you ran and the original article by Orlando
+  and Ricciardello listed in references. Use the version DOI when available.
+title: "CPSO: Continuous Particle Swarm Optimization in Python, MATLAB and C++"
+version: "2.0.0"
+authors:
+  - family-names: Iacuzzo
+    given-names: Giovanni Giuseppe
+    orcid: "https://orcid.org/0009-0006-9560-1563"
+repository-code: "https://github.com/GiovanniIacuzzo/cpso"
+license: Apache-2.0
+keywords:
+  - continuous particle swarm optimization
+  - derivative-free optimization
+  - damped oscillator
+references:
+  - type: article
+    authors:
+      - family-names: Orlando
+        given-names: Calogero
+      - family-names: Ricciardello
+        given-names: Angela
+    title: "Analytic solution of the continuous particle swarm optimization problem"
+    journal: Optimization Letters
+    volume: 15
+    issue: 6
+    start: 2005
+    end: 2015
+    year: 2021
+    doi: "10.1007/s11590-020-01671-3"

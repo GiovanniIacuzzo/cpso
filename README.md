@@ -1,272 +1,73 @@
-# Continuous Particle Swarm Optimization (CPSO)
+# CPSO
 
-[![Python](https://img.shields.io/badge/python-3.9+-blue.svg)]()
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![GitHub stars](https://img.shields.io/github/stars/GiovanniIacuzzo/cpso?style=social)]()
-[![GitHub forks](https://img.shields.io/github/forks/GiovanniIacuzzo/cpso?style=social)]()
+**Continuous Particle Swarm Optimization** · Python, MATLAB and C++17
 
-<p align="center"> This is the **Italian version by default**. Switch to: <a href="README_En.md">🇬🇧 English</a> </p>
+[Manual](docs/index.md) · [Getting started](docs/start.md) · [Mathematics](docs/method.md) · [Examples](docs/examples.md) · [Citation](docs/citation.md) · [Italiano](README.it.md)
 
-✨ **Continuous Particle Swarm Optimization (CPSO)** è una potente variante del classico PSO con supporto a **parallelismo a isole** in Python.  
-Riferimento scientifico: [[Optimization Letters]](https://link.springer.com/article/10.1007/s11590-020-01671-3).
+CPSO minimizes a real-valued function over a finite box without derivatives.
+It advances each particle by solving a damped oscillator analytically on each time interval.
+The algorithm comes from [Calogero Orlando and Angela Ricciardello, Optimization Letters (2021)](https://doi.org/10.1007/s11590-020-01671-3).
+[Giovanni Giuseppe Iacuzzo](https://orcid.org/0009-0006-9560-1563) developed and maintains this independent serial implementation in Python, MATLAB and C++.
 
-<div align="center">
+**Version 2.0.0** · [Release notes](RELEASE_NOTES.md) · Review [verification status](docs/verification.md) and
+[migration from the earlier repository](docs/migration.md) before adopting this version.
 
-<img src="img/cpso_animation.gif" alt="CPSO Animation" width="400"/>
+## Choose a language
 
-<p style="text-align:center; font-style: italic; font-size: 0.9em;">
-Animazione illustrativa del comportamento di uno sciame di particelle in CPSO.
-</p>
+Start at the repository root. Each interface works independently.
 
-</div>
+| Language | First step | Example | Public entry point |
+|---|---|---|---|
+| Python 3.10+ | `python -m pip install .` | [Python example](examples/python/quickstart.py) | `cpso.minimize` |
+| MATLAB | `addpath('matlab')` | [MATLAB example](examples/matlab/quickstart.m) | `cpso.minimize` |
+| C++17 | Add `cpp/include` to the include path | [C++ example](examples/cpp/quickstart.cpp) | `cpso::minimize` |
 
----
+## A first problem
 
-## 🔹 Teoria
+Find the point closest to $(\pi,\pi)$ inside $[-10,10]^2$.
+All three [quickstarts](docs/start.md) use the same domain and seed.
 
-Il **Particle Swarm Optimization (PSO)** classico (Eberhart & Kennedy, 1995) è un algoritmo evolutivo che aggiorna le posizioni delle particelle in modo discreto:
+```python
+import numpy as np
+from cpso import minimize
 
-$$
-v_{i}^{k+1} = \mu v_{i}^k + c_c r_1 (p_{ib} - p_i^k) + c_s r_2 (p_{gb} - p_i^k)
-$$
-
-$$
-p_i^{k+1} = p_i^k + v_i^{k+1}
-$$
-
-dove:  
-- $\mu$ = peso di inerzia  
-- $c_c, c_s$ = costanti cognitive e sociali  
-- $r_1, r_2$ = numeri casuali  
-- $p_{ib}$ = best personale  
-- $p_{gb}$ = best globale  
-
----
-
-## 🔹 Continuous PSO (CPSO): formulazione matematica
-
-In questa sezione viene introdotto il modello **continuo di PSO**, dove la dinamica dello sciame è descritta come funzione continua del tempo nell'intervallo \([0, T]\).
-
-### 1 Dal PSO discreto al continuo
-
-Nel PSO standard, la velocità viene aggiornata secondo:
-
-$$
-v_i^{\lambda+1} - v_i^\lambda = (\mu - 1)v_i^\lambda + c_c r_1 (p_{ib} - p_i^\lambda) + c_s r_2 (p_{gb} - p_i^\lambda)
-$$
-
-Se consideriamo l'incremento temporale come infinitesimale \(dt \to 0\), otteniamo il limite continuo:
-
-- La velocità diventa la derivata della posizione: $\dot{p}_i(t)$  
-- L'accelerazione diventa la derivata seconda: $\ddot{p}_i(t)$  
-
-
-Quindi la posizione nello spazio di ricerca n-dimensionale è descritta come:
-
-$$
-p(t) = [x_1(t), x_2(t), \dots, x_n(t)], \quad t \in [0, T]
-$$
-
-### 2 Equazione differenziale continua
-
-Scrivendo la velocità come derivata della posizione, si ottiene:
-
-$$
-\begin{cases}
-\ddot{p}(t) + (1-\mu(t)) \dot{p}(t) + (c_c r_1(t) + c_s r_2(t)) p(t) = f(t) \\
-p(0) = p_0, \quad \dot{p}(0) = \dot{p}_0
-\end{cases}
-$$
-
-dove:
-
-$$
-f(t) = c_c r_1(t) p_{ib}(t) + c_s r_2(t) p_{gb}(t)
-$$
-
-- $p_{ib}(t)$ = best personale della particella  
-- $p_{gb}(t)$ = best globale dello sciame  
-- $r_1(t), r_2(t) \in [0,1]^n$ = funzioni randomiche uniformi  
-- $\mu(t) \in [\mu_{\min}, \mu_{\max}]$ = peso di inerzia  
- 
-
-### 3 Oscillatore armonico smorzato
-
-Definiamo:
-
-$$
-\begin{cases}
-2\zeta(t) \omega(t) = 1 - \mu(t) \\
-\omega(t)^2 = c_c r_1(t) + c_s r_2(t)
-\end{cases}
-$$
-
-Allora l'equazione diventa:
-
-$$
-\begin{cases}
-\ddot{p}(t) + 2 \zeta(t) \omega(t) \dot{p}(t) + \omega(t)^2 p(t) = f(t) \\
-p(0) = p_0, \quad \dot{p}(0) = \dot{p}_0
-\end{cases}
-$$
-
-Questo descrive un **oscillatore armonico smorzato** con frequenza angolare \(\omega(t)\) e damping ratio \(\zeta(t)\).
-
-### 4 Soluzione a intervalli costanti
-Supponiamo $\zeta(t)$ e $\omega(t)$ costanti a tratti su $N$ sotto-intervalli di ampiezza $dt = T/N$:
-
-
-$$
-\zeta(t) = \zeta_k, \quad \omega(t) = \omega_k, \quad t \in [k dt, (k+1) dt], \quad k = 0, \dots, N-1
-$$
-
-Il problema locale su ciascun intervallo diventa:
-
-$$
-\begin{cases}
-\ddot{p}(t) + 2 \zeta_k \omega_k \dot{p}(t) + \omega_k^2 p(t) = f_k \\
-p(k dt) = p_k, \quad \dot{p}(k dt) = \dot{p}_k
-\end{cases}
-$$
-
-### 5 Soluzione generale
-
-Le radici dell’equazione caratteristica sono:
-
-$$
-\lambda_1^k = -\omega_k \left(\zeta_k + \sqrt{\zeta_k^2 - 1}\right), \quad
-\lambda_2^k = -\omega_k \left(\zeta_k - \sqrt{\zeta_k^2 - 1}\right)
-$$
-
-- **Sotto-smorzato:** \($\zeta < 1$)  
-- **Criticamente smorzato:** \($\zeta = 1$)  
-- **Sovra-smorzato:** \($\zeta > 1$)  
-
-La soluzione su ogni intervallo è:
-
-- Caso generale ($\lambda_1^k \neq \lambda_2^k$):
-
-$$
-p_{[k]}(t) = c_1^k e^{\lambda_1^k t} + c_2^k e^{\lambda_2^k t} + \frac{f_k}{\omega_k^2}
-$$
-
-- Caso critico ($\lambda_1^k = \lambda_2^k = \bar{\lambda}^k$):
-
-$$
-p_{[k]}(t) = (c_1^k + c_2^k) e^{\bar{\lambda}^k t} + \frac{f_k}{\omega_k^2}
-$$
-
-I coefficienti $c_1^k, c_2^k$ sono determinati dalle condizioni iniziali per garantire continuità tra gli intervalli.
-
----
-
-## 🔹 Confronto sperimentale: CPSO vs PSO vs GA
-
-Per validare l’efficacia di **CPSO**, abbiamo confrontato le performance con **PSO** ([PySwarms](https://pyswarms.readthedocs.io/en/latest/)) e **Genetic Algorithm (GA)** ([DEAP](https://deap.readthedocs.io/en/master/)) sul problema classico **Rastrigin 3D**.
- 
-L’esperimento misura la **probabilità di successo** ( $\hat{p}$ ) e il **tempo computazionale** al variare del numero di particelle/individui.
-
-<div align="center">
-
-<table>
-<tr>
-<td align="center">
-<img src="img/convergenza_CPSO_PSO_GA_Rastrigin.png" alt="Probabilità di successo" width="400"/>
-<br>
-<em>Probabilità stimata di trovare il minimo globale</em>
-</td>
-<td align="center">
-<img src="img/Tempo_computazionale.png" alt="Tempo computazionale" width="400"/>
-<br>
-<em>Tempo medio di calcolo (s) al variare delle particelle</em>
-</td>
-</tr>
-</table>
-
-</div>
-
----
-
-## 🔹 Implementazione
-
-La libreria è strutturata in moduli chiave:
-
-| Modulo | Funzione |
-|--------|---------|
-| `cpso/optimizer.py` | Classe `CPSO` per singola isola |
-| `cpso/parallel/parallelCPSO.py` | Master per parallelismo a isole |
-| `cpso/parallel/worker.py` | Worker multiprocess per ottimizzazione distribuita |
-
---- 
-
-## 🔹 Confronto parallelo: Speedup ed Efficienza
-
-Abbiamo confrontato la versione **seriale** di CPSO con la versione **parallela multi-job** utilizzando diverse configurazioni di job.  
-I grafici riportano:
-
-- **Speedup**: rapporto tra il tempo della versione seriale e quello della versione parallela.  
-- **Efficienza**: speedup normalizzato per il numero di job, misura quanto bene il parallelismo scala.
-
-<div align="center">
-
-<table>
-<tr>
-<td><img src="img/Speedup_CPSO.png" alt="Speedup CPSO" width="400"/></td>
-<td><img src="img/Efficency_CPSO.png" alt="Efficiency CPSO" width="400"/></td>
-</tr>
-<tr>
-<td colspan="2" style="text-align:center; font-style: italic; font-size: 0.9em;">
-Speedup ed efficienza della versione parallela di CPSO al variare del numero di job. Notare come oltre un certo numero di job l'efficienza diminuisce a causa di overhead e saturazione dei core.
-</td>
-</tr>
-</table>
-
-</div>
-
-> ⚠️ **Interpretazione dei risultati**
->
-> - Lo **speedup** cresce fino a un certo numero di job (tipicamente fino al numero di core fisici disponibili).  
-> - L’**efficienza** tende a decrescere quando si supera il numero ottimale di job a causa di **overhead di sincronizzazione** e riduzione delle particelle per isola.  
-> - Su Mac M1, il miglior compromesso tra tempo di esecuzione e qualità della soluzione si ottiene tra 4 e 8 job.
-
----
-
-## 🔹 Installazione
-
-Clona la repo:
-
-```bash
-git clone https://github.com/GiovanniIacuzzo/cpso.git
-cd cpso
+result = minimize(lambda x: np.sum((x - np.pi)**2), [(-10, 10)] * 2, seed=42)
+print(result.x, result.fun, result.nfev)
 ```
 
-Successivamente installa le dipendenze usando:
-
-```bash
-conda env create -f environment.yml
-conda activate CPSO-environment
+```matlab
+r = cpso.minimize(@(x) sum((x-pi).^2), [-10 -10], [10 10], struct('seed',42));
+disp(r.x)
 ```
 
-Controlla che tutto sia installato correttamente:
+```cpp
+#include <cpso/cpso.hpp>
+#include <cmath>
 
-```bash
-python -c "import numpy, matplotlib, torch, tqdm; print('OK')"
+int main() {
+    const auto loss = [](const cpso::Point& x) {
+        double f = 0;
+        for (double t : x) { double z = t - std::acos(-1.0); f += z*z; }
+        return f;
+    };
+    const auto r = cpso::minimize(loss, {{-10, 10}, {-10, 10}});
+    return r.fun < 1e-10 ? 0 : 1;
+}
 ```
 
-Adesso puoi lanciare i test!
+For the default budget the solver evaluates **10,100 candidates**.
+The [API reference](docs/api.md) defines all options, array shapes and return values.
 
----
+## Scientific use
 
-##  Contatti
+The [equation guide](docs/method.md) maps the paper's notation to the three
+sources. It covers distinct roots, repeated roots and the velocity formula in
+each case. The [absolute-time tests](python/tests/test_paper.py) check the
+initial and final states on several intervals.
+The [validation guide](docs/verification.md) covers independent matrix-exponential
+checks. The [experiment](docs/experiment.md) reports all 1,000 seeds, including failures.
 
-Per domande, chiarimenti o collaborazioni, puoi contattarmi a:  
-📧 **[giovanni.iacuzzo@unikorestudent.it](mailto:giovanni.iacuzzo@unikorestudent.it)**
+When publishing, cite both the original method and the exact software version used.
+See [CITATION.cff](CITATION.cff) and [BibTeX](CITATION.bib).
 
----
-
-## Licenza
-
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-
-Questo progetto è distribuito sotto la licenza **Apache License 2.0**.  
-Consulta il file [`LICENSE`](LICENSE) per i termini completi o visita [Apache 2.0 License](http://www.apache.org/licenses/LICENSE-2.0).
+[Apache-2.0](LICENSE) · [Attribution](NOTICE) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Maintainer guide](docs/release.md)

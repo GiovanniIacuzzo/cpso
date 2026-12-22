@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(consumer LANGUAGES CXX)
+find_package(cpso CONFIG REQUIRED)
+add_executable(consumer ../../../examples/cpp/quickstart.cpp)
+target_link_libraries(consumer PRIVATE cpso::cpso)
+enable_testing()
+add_test(NAME consumer COMMAND consumer)

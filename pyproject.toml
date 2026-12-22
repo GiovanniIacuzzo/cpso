@@ -1,3 +1,37 @@
 [build-system]
-requires = ["setuptools>=65", "wheel"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "myCPSO"
+version = "2.0.0"
+description = "Continuous Particle Swarm Optimization with the analytic step of Orlando and Ricciardello"
+readme = "python/README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+authors = [{name = "Giovanni Giuseppe Iacuzzo"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["optimization", "particle swarm", "continuous time", "CPSO"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Repository = "https://github.com/GiovanniIacuzzo/cpso"
+Issues = "https://github.com/GiovanniIacuzzo/cpso/issues"
+Paper = "https://doi.org/10.1007/s11590-020-01671-3"
+
+[tool.setuptools.packages.find]
+where = ["python/src"]
+include = ["cpso"]
+namespaces = false
+
+[tool.setuptools.package-data]
+cpso = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
