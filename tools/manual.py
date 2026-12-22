@@ -20,6 +20,7 @@ PAGES = [
     ("Research", "Experiment", "docs/experiment.md"),
     ("Research", "Citation", "docs/citation.md"),
     ("Project", "Overview", "README.md"),
+    ("Project", "Release notes", "RELEASE_NOTES.md"),
     ("Project", "Changelog", "CHANGELOG.md"),
     ("Project", "Contributing", "CONTRIBUTING.md"),
     ("Project", "Release checklist", "docs/release.md"),

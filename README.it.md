@@ -23,6 +23,10 @@ Il tempo locale parte da zero a ogni intervallo. Il [test in tempo assoluto](pyt
 mantiene i fattori con $k\,dt$ e mostra come si trasformano le costanti per rispettare
 la (11). Il coseno compare nella funzione obiettivo della (19).
 
+## Versione 2.0.0
+
+[Note di rilascio](RELEASE_NOTES.md) · [Verifiche](docs/verification.md) · [Migrazione](docs/migration.md)
+
 ## Da dove iniziare
 
 Apri il terminale nella cartella della repository. Per Python su macOS esegui

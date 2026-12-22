@@ -35,9 +35,8 @@ manually on main. Check the resulting URL before advertising it.
 ## 3. Prepare the stable commit
 
 Update [VERSION](../VERSION), [pyproject.toml](../pyproject.toml), CFF and BibTeX.
-For the proposed stable release use `2.0.0` throughout. Remove the candidate
-note from BibTeX, update the citation key, set the actual release date in CFF
-and write the [changelog](../CHANGELOG.md). Check the README, migration notes
+Keep stable versions consistent. Check the citation key, record a release date
+only when confirmed and update the [changelog](../CHANGELOG.md). Check the README, migration notes
 and verification status. Keep the original label on historical benchmark data.
 Regenerate the manual and all packages. Validate the final commit through CI.
 

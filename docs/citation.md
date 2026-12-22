@@ -19,11 +19,13 @@ The implementation grew out of his undergraduate thesis work on CPSO and
 continued through his master's research. For studies using earlier code,
 cite the revision actually used. This release has its own numerical conventions.
 
-For a paper
-that used the candidate before archival, record the exact revision and preserve
-the source archive and checksum. The current BibTeX entry is provisional.
-Once archived, export the citation from the Zenodo record for the exact version
-used. Verify the software author, version, publication year and version DOI.
+**Software citation** — Iacuzzo, Giovanni Giuseppe (2026).
+*CPSO: Continuous Particle Swarm Optimization in Python, MATLAB and C++*
+(version 2.0.0) [Computer software]. GitHub, tag `v2.0.0`.
+
+For an archived release, prefer the DOI of the specific Zenodo version.
+For work based on an earlier candidate, record its tag or exact commit.
+The example below retains the original version used for the experiment.
 
 The root CFF record describes the software. Its references list the article.
 The authors of the method and the authors of an implementation are distinct

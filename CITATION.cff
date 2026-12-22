@@ -4,7 +4,7 @@ message: >-
   Cite the software version you ran and the original article by Orlando
   and Ricciardello listed in references. Use the version DOI when available.
 title: "CPSO: Continuous Particle Swarm Optimization in Python, MATLAB and C++"
-version: "2.0.0-rc.2"
+version: "2.0.0"
 authors:
   - family-names: Iacuzzo
     given-names: Giovanni Giuseppe

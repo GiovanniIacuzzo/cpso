@@ -9,7 +9,7 @@ It advances each particle by solving a damped oscillator analytically on each ti
 The algorithm comes from [Calogero Orlando and Angela Ricciardello, Optimization Letters (2021)](https://doi.org/10.1007/s11590-020-01671-3).
 [Giovanni Giuseppe Iacuzzo](https://orcid.org/0009-0006-9560-1563) developed and maintains this independent serial implementation in Python, MATLAB and C++.
 
-**Release candidate 2.0.0-rc.2.** Review [verification status](docs/verification.md) and
+**Version 2.0.0** · [Release notes](RELEASE_NOTES.md) · Review [verification status](docs/verification.md) and
 [migration from the earlier repository](docs/migration.md) before adopting this version.
 
 ## Choose a language

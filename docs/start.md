@@ -72,5 +72,5 @@ target_link_libraries(my_program PRIVATE cpso::cpso)
 
 The [external consumer](../cpp/tests/consumer/CMakeLists.txt) exercises this path.
 For a vendored source tree use `add_subdirectory(path/to/cpso)` in place of
-`find_package`. A candidate exposes `cpso_VERSION_STRING` but does not advertise
-compatibility with the future stable version through a CMake version file.
+`find_package`. The installed package exposes `cpso_VERSION_STRING`.
+For this release, use `find_package(cpso 2.0.0 EXACT CONFIG REQUIRED)` to pin the version.

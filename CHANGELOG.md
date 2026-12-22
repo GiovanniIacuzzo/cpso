@@ -2,7 +2,13 @@
 
 [Overview](README.md) · [Migration](docs/migration.md) · [Release guide](docs/release.md)
 
-## 2.0.0-rc.2 · Unpublished candidate
+## 2.0.0
+
+- Provide the serial Python, MATLAB and C++17 interfaces described in the [release notes](RELEASE_NOTES.md).
+- Package MATLAB using a numeric version and a separate identifier for preview installations.
+- Preserve the numerical update and benchmark records from RC2. The release changes packaging, metadata and documentation.
+
+## 2.0.0-rc.2 · Second candidate
 
 - Express the analytic update in the notation of Eqs. (5)–(18), with one branch for distinct roots and one for the repeated root. Use the derivative of each position formula for velocity.
 - Add an [equation-by-equation guide](docs/method.md) and [absolute-time tests](python/tests/test_paper.py) for the two branches. Keep both random factors in the forcing of Eq. (5).

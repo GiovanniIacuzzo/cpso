@@ -66,11 +66,19 @@ In MATLAB, run `assertSuccess(runtests('matlab/tests'))` from the root.
 Use `python tools/reference.py --write` only when deliberately changing the
 reference specification, then inspect the CSV diff before committing it.
 
-## Candidate status
+## Verification record
 
-- Python 3.12 on Linux passed the ten unit tests. Wheel and source distribution were built and checked.
-- C++17 on Linux passed the CMake tests, standalone compilation, installation and the separate consumer test.
-- MATLAB sources passed a static syntax check. The runtime suite and toolbox installation still need execution in MATLAB.
-- The [CI definition](../.github/workflows/ci.yml) includes Windows, macOS and Linux targets. A configured job does not establish a passing result.
+All 14 jobs passed in [run 51011718050](https://github.com/GiovanniIacuzzo/cpso/actions/runs/51011718050)
+on commit `305a814` of the release branch (RC2). The solver code is unchanged in 2.0.0.
+
+| Component | Coverage in that run |
+|---|---|
+| Python | Tests and examples on Linux, macOS and Windows with 3.10, 3.12 and 3.14 |
+| C++17 | CMake tests, installation and an external consumer on all three platforms |
+| MATLAB | R2025b on Linux, solver tests, examples, toolbox build, installation and smoke test |
+| Distribution | Wheel, source distribution, metadata, numerical references and manual |
+
+For a specific release, verify the [workflow](../.github/workflows/ci.yml) on its tagged commit.
+The MATLAB example is a single run. The [1,000-seed experiment](experiment.md) covers Python and C++ only.
 
 [Python tests](../python/tests/test_solver.py) · [MATLAB tests](../matlab/tests/testCpso.m) · [C++ tests](../cpp/tests/test_cpso.cpp)
